@@ -41,7 +41,7 @@ ament_package()
 
 install(
   DIRECTORY
-    launch maps config #${PROJECT_NAME}
+    launch maps config rviz #${PROJECT_NAME}
   DESTINATION
     share/${PROJECT_NAME}
 )

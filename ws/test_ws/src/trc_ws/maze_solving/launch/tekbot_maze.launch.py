@@ -36,13 +36,26 @@ def generate_launch_description():
         "description.launch.py"]
     )
     tekbot_description_launch = IncludeLaunchDescription(PythonLaunchDescriptionSource([tekbot_description_path]))
-    
+
+    """
     tekbot_teleop_path = PathJoinSubstitution(
         [FindPackageShare("tekbot_control"),
         "launch",
         "tekbot_teleop_joy.launch.py"]
     )
     tekbot_teleop_launch = IncludeLaunchDescription(PythonLaunchDescriptionSource([tekbot_teleop_path]))
+    """
+    
+    explore_lite_path = PathJoinSubstitution(
+        [FindPackageShare("mapping_slam_toolbox"), 
+         'launch', 
+         'exploration.launch.py'
+         ]
+    )
+    exploration_launch = IncludeLaunchDescription(
+        PythonLaunchDescriptionSource(explore_lite_path),
+        
+    )
 
     # Pose we want to spawn the robot
     spawn_x_val = LaunchConfiguration('x_init')
@@ -76,7 +89,8 @@ def generate_launch_description():
     # Add any actions
     ld.add_action(maze_launch)
     ld.add_action(tekbot_description_launch)
-    ld.add_action(tekbot_teleop_launch)
+    #ld.add_action(tekbot_teleop_launch)
+    ld.add_action(exploration_launch)
     ld.add_action(spawn_entity_cmd)
     ld.add_action(rqt)
 

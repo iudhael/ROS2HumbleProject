@@ -7,26 +7,22 @@ from launch_ros.actions import Node
 from launch_ros.actions import LifecycleNode
 
 
-
 def generate_launch_description():
 
     use_sim_time = LaunchConfiguration('use_sim_time', default='true')
     
-    maze_world_and_robot_path = PathJoinSubstitution(
-        [FindPackageShare("maze_solving"),
-        "launch",
-        "maze_qr.launch.py"])
-    
+    """
     tekbot_teleop_path = PathJoinSubstitution(
         [FindPackageShare("tekbot_control"),
         "launch",
         "tekbot_teleop_joy.launch.py"]
     )
-
+    """
     slam_params_file = PathJoinSubstitution(
         [FindPackageShare('mapping_slam_toolbox'), 'config', ('slam_toolbox_config.yaml')]
     )#mapper_params_online_async.yaml
 
+    """
     map_static_tf = Node(
             package='tf2_ros',
             executable='static_transform_publisher',
@@ -38,7 +34,7 @@ def generate_launch_description():
                 'odom'
             ],
             output='screen'
-    )
+    )"""
 
     start_async_slam_toolbox_node = LifecycleNode(
         package='slam_toolbox',
@@ -49,13 +45,11 @@ def generate_launch_description():
         namespace=''
     )
 
-    maze_world_and_robot_launch = IncludeLaunchDescription(PythonLaunchDescriptionSource([maze_world_and_robot_path]))
-    tekbot_teleop_launch = IncludeLaunchDescription(PythonLaunchDescriptionSource([tekbot_teleop_path]))
+    #tekbot_teleop_launch = IncludeLaunchDescription(PythonLaunchDescriptionSource([tekbot_teleop_path]))
 
     ld = LaunchDescription()
-    # ld.add_action(map_static_tf)
-    ld.add_action(maze_world_and_robot_launch)
-    ld.add_action(tekbot_teleop_launch) # + ekf loc
+    #ld.add_action(map_static_tf)
+    #ld.add_action(tekbot_teleop_launch) # + ekf loc
     ld.add_action(start_async_slam_toolbox_node)
 
 

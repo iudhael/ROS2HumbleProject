@@ -15,7 +15,7 @@ slam_toolbox:
     # Frame de référence pour la localisation locale (souvent "odom" par convention)
     odom_frame: odom
     # Frame de référence attachée au robot (souvent "base_link" par convention)
-    base_frame: base_link
+    base_frame: base_footprint #base_link
     # Mode d'opération de slam_toolbox (mapping ou localisation)
     mode: mapping
     # Activer les logs de debug

@@ -81,6 +81,12 @@ Ce dépôt présente un peu mon **initiation à ROS 2 Humble**, réalisé à tra
 
 <iframe src="https://player.vimeo.com/video/1157363678?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479" width="1356" height="726" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" title="Obj Detection"></iframe>
 
+## Exploration autonome avec explore-lite
+
+![exploration](https://raw.githubusercontent.com/iudhael/ROS2HumbleProject/main/images/exploration/rviz_exploration.png)
+
+<iframe src="https://player.vimeo.com/video/1157363678?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479" width="1356" height="726" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" title="Obj Detection"></iframe>
+
 ## SLAM Visuel
 
 ![visual_slam](https://raw.githubusercontent.com/iudhael/ROS2HumbleProject/main/images/slam_visuel/rtabmap.png)

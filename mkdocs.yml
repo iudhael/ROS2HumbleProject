@@ -26,7 +26,7 @@ theme:
 nav:
   - Accueil: 
     - index.md
-    #- résumé.md
+    - settings.md
 
 
 extra:
